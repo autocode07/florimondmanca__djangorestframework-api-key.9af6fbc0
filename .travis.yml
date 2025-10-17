@@ -1,0 +1,38 @@
+language: python
+
+cache: pip
+
+dist: xenial
+
+python:
+  - "3.5"
+  - "3.7"
+
+env:
+  - DJANGO_VERSION=2.0.13
+  - DJANGO_VERSION=2.1.8
+  - DJANGO_VERSION=2.2
+
+install:
+  - pip install -U pip
+  - pip install -r requirements-ci.txt
+  - pip install django[argon2,bcrypt]==$DJANGO_VERSION
+
+script:
+  - pytest
+
+before_deploy:
+  # PyPI deploy fails if there are unstaged changes
+  # Reset any unstaged changes (such as updates to Pipfile or Pipfile.lock)
+  - git checkout -- .
+
+deploy:
+  provider: pypi
+  distributions: "sdist bdist_wheel"
+  username: $PYPI_USERNAME
+  password: $PYPI_PASSWORD
+  on:
+    tags: true
+    # deploy only once
+    python: "3.7"
+    condition: "$DJANGO_VERSION = 2.2"

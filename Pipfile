@@ -1,0 +1,16 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[dev-packages]
+django = {extras = ["argon2", "bcrypt"],version = ">=2.0,<2.3"}
+bumpversion = "*"
+pytest = "*"
+pytest-django = "*"
+djangorestframework = "<4.0,>=3.8"
+djangorestframework-api-key = {editable = true,path = "."}
+pylint = "*"
+
+[requires]
+python_version = "3.7"
